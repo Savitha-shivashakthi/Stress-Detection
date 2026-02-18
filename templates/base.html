@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Stress Detection System</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <style>
+    /* ---------- General Reset ---------- */
+    body {
+      margin: 0;
+      padding: 0px; /* Leave space for fixed header */
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #ffffff;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 1.5rem;
+      background: rgb(0, 0, 0);
+      color: white;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ---------- Logo & Title ---------- */
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      height: 100px;
+      width: auto;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .highlight {
+      color: #00eaff;
+    }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    nav a,
+    .dropbtn {
+      color: white;
+      text-decoration: none;
+      font-weight: 60;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    .dropbtn:hover {
+      color: #ffcc00;
+    }
+
+    /* ---------- Dropdown ---------- */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      color: black;
+      border-radius: 8px;
+      min-width: 185px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+    }
+
+    .dropdown-content a,
+    .dropdown-content span {
+      display: block;
+      padding: 5px;
+      text-decoration: none;
+      color: black;
+      transition: background 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background: #f5f5f5;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: red;
+      padding: 10px;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    /* ---------- Main Content ---------- */
+    .main-content {
+      padding:6.5rem;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+      background-color: #f0f0f0;
+      width: 1578px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <!-- Left: Logo + Site Title -->
+      <div class="header-left">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="logo" />
+        <h1 class="site-title">
+          <span class="highlight">Stress</span> Detection System
+        </h1>
+      </div>
+
+      <!-- Right: Navigation + Auth -->
+      <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+
+        {% if user.is_authenticated %}
+        <div class="dropdown">
+          <a class="dropbtn">👤 {{ user.username }}</a>
+          <div class="dropdown-content">
+            <span>Signed in as <strong>{{ user.username }}</strong></span>
+            <a href="{% url 'history' %}">History</a>
+            <a href="{% url 'feedback' %}">Feedback</a>
+            <a href="{% url 'change_password' %}">Change Password</a>
+            <a href="{% url 'edit_profile' %}">Edit profile</a>
+            <form id="logout-form" method="POST" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="logout-btn">Logout</button>
+            </form>
+          </div>
+        </div>
+        {% else %}
+        <a href="{% url 'auth_combined' %}">Login / Register</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <div class="main-content">
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2025 <strong>Stress Detector</strong> | MCA Project • Designed for
+        Peace of Mind
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,595 @@
+/* ===============================
+   Global Reset & Base Styles
+   =============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  
+  color: #000000;
+  margin: 0;
+  padding: 0;
+  background-size: cover;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* ===============================
+   Container
+   =============================== */
+.container {
+ 
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 140px); /* leave space for fixed header */
+  align-items: center;
+  
+}
+
+/* ===============================
+   Header / Navigation
+   =============================== */
+header {
+  display: flex;
+  background-color: black;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+}
+
+nav a {
+  color: #fbfcfc;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+nav a:hover {
+  color: #00ffff;
+}
+
+/* ===============================
+   Sections
+   =============================== */
+
+.result-section {
+  background: #000000;
+  padding: 60px;
+  border-radius: 15px;
+  max-width: 934px;
+  margin: 25px auto;
+  font-size: 26px;
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+.submit-btn,
+.btn {
+  padding: 10px 20px;
+  background-color: #00cc88;
+  color: #0b0a0a;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #00b77a;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: #fff;
+}
+
+/* ===============================
+   Tips Layout & Sections
+   =============================== */
+.tips-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+.tips-section h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.tips-section ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.tips-section li {
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+.btn-group {
+  margin-top: 20px;
+}
+
+.tips-wrapper {
+  min-height: 60vh; /* flexible, no forced overlap */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.tips-container {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 1000px;
+  width: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  color: #333;
+}
+
+/* Individual tip section */
+.tip-section h3 {
+  color: #007b9e;
+  margin-bottom: 10px;
+}
+
+.tip-section ul {
+  padding-left: 20px;
+}
+
+.tip-section li {
+  margin: 6px 0;
+  font-size: 16px;
+}
+
+.tip-section a {
+  color: #24527a;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tip-section a:hover {
+  text-decoration: underline;
+}
+
+/* ===============================
+   Table & Dashboard
+   =============================== */
+table {
+  width: 100%;
+  background-color: rgba(255, 252, 252, 0.97);
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: #333;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #000;
+  text-align: center;
+}
+
+th {
+  background-color: #00cc88;
+}
+
+.dashboard-cards {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.card {
+  padding: 20px;
+  width: 30%;
+  border-radius: 10px;
+  color: #000;
+  font-size: 18px;
+  text-align: center;
+}
+
+.low { background-color: #00b894; }
+.moderate { background-color: #fdcb6e; }
+.high { background-color: #d63031; }
+
+/* ===============================
+   Logout
+   =============================== */
+
+
+.logout-btn:hover {
+  color: #0056b3;
+}
+
+/* ===============================
+   Footer
+   =============================== */
+footer {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+}
+
+/* ===============================
+   Hero Section
+   =============================== */
+.split-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  padding: 30px;
+  text-align: center;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-section {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 61px;
+  border-radius: 20px;
+  max-width: 750px;
+  width: 90%;
+  color: white;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.hero-section h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero-section p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* ===============================
+   Info Cards
+   =============================== */
+.split-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+  padding: 60px 40px 120px;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 25px;
+  border-radius: 15px;
+  color: white;
+  flex: 1 1 300px;
+  min-height: 200px;
+  max-width: 350px;
+  text-align: left;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.info-card h3 {
+  color: #00ffd5;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ===============================
+   Results Layout
+   =============================== */
+.result-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 40px auto;
+  padding: 30px;
+  max-width: 1000px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 15px;
+}
+
+.chart-side {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 20px;
+  
+}
+
+.details-side {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.result-box {
+  font-size: 24px;
+  color: #fff;
+  background: rgba(0,0,0,0.5);
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+
+/* ===============================
+   Doctor Cards
+   =============================== */
+.doctor-container {
+  background: rgba(255, 255, 255, 0.9);
+  width: 1340px;
+  margin: 140px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+.doctor-container h2 {
+  text-align: center;
+  color: #174461;
+  margin-bottom: 25px;
+}
+
+.doctor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.doctor-card {
+  
+  background: linear-gradient(90deg, #00d112 0%, #2b91ff 100%);
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #e8ecee;
+  transition: transform 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: scale(1.03);
+}
+
+.doctor-card h3 {
+  color: #74d7eb;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   Pagination
+   =============================== */
+.pagination a,
+.pagination strong {
+  margin: 0 5px;
+  text-decoration: none;
+  color: red;
+  font-weight: bold;
+}
+.pagination strong {
+  color: black;
+}
+
+/* ===============================
+   About / Contact / FAQ
+   =============================== */
+.about-section,
+.contact-section {
+  max-width: 930px;
+  margin: auto;
+  padding: 40px 20px;
+  background: #ffffffcc;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.about-section h1,
+.contact-section h1 {
+  font-size: 2rem;
+  color: #2c3e50;
+}
+
+.about-quotes blockquote {
+  margin: 15px 0;
+  font-style: italic;
+  color: #555;
+  border-left: 4px solid #3498db;
+  padding-left: 10px;
+}
+
+.contact-section {
+  background: linear-gradient(145deg, #ffffff, #d4f1ff);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0, 60, 90, 0.1);
+  text-align: center;
+  max-width: 900px;
+  margin: 71px auto;
+  padding: 20px 35px;
+}
+
+.contact-header h1 {
+  font-size: 2.5rem;
+  color: #1a4d80;
+  margin-bottom: 10px;
+}
+
+.contact-header p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.faq-section {
+  background-color: #fff;
+  padding: 30px 20px;
+  border-radius: 5px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.faq-section h2 {
+  font-size: 1.8rem;
+  color: #0077aa;
+  margin-bottom: 25px;
+}
+
+.faq-item {
+  background: #f8faff;
+  border: 1px solid #cce7f6;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.faq-question {
+  display: block;
+  width: 93%;
+  padding: 16px 20px;
+  background: #98e8ff;
+  color: #24527a;
+  font-weight: bold;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+  border-radius: 30px;
+}
+
+.faq-question:hover {
+  background-color: #d4edf9;
+}
+
+.faq-answer {
+  display: none;
+  padding: 15px 20px;
+  background-color: #f4faff;
+  font-size: 1rem;
+  color: #333;
+  border-top: 1px solid #d9eaf3;
+  text-align: left;
+}
+
+.see-more-container {
+  margin-top: 20px;
+}
+
+#see-more-btn {
+  background-color: #1a1a19;
+  color: white;
+  padding: 10px 22px;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#see-more-btn:hover {
+  background-color: #0b0c0c;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ===============================
+   Settings Form
+   =============================== */
+.section {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 2rem auto;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.section p {
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.settings-form label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  color: #444;
+}
+
+.settings-form input[type="number"],
+.settings-form select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  min-width: 150px;
+}
+
+.settings-form input[type="checkbox"] {
+  transform: scale(1.2);
+  margin-left: 0.5rem;
+}
+
+.settings-form button {
+  align-self: flex-start;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease-in-out;
+}
+
+.settings-form button:hover {
+  background: #45a049;
+}

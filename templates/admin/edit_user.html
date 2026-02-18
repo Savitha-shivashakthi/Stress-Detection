@@ -1,0 +1,29 @@
+{% extends 'admin/admin_panel.html' %}
+{% block content %}
+<div class="section">
+  <h2>Edit User</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Username:</label>
+    <input type="text" value="{{ user.username }}" disabled class="input-box"><br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ user.email }}" required class="input-box"><br><br>
+
+    <button type="submit" class="btn btn-edit">💾 Save Changes</button>
+    <a href="{% url 'admin_users' %}" class="btn btn-delete">🔙 Cancel</a>
+  </form>
+</div>
+
+<style>
+  .input-box {
+    padding: 10px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+</style>
+{% endblock %}

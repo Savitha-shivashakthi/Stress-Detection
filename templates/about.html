@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .about-section {
+        max-width: 1111px;
+        margin: 129px auto;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.7;
+        color: #333;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .about-header h1 {
+        font-size: 2.8rem;
+        color: #2e7d32;
+        margin-bottom: 10px;
+    }
+
+    .about-header p {
+        font-size: 1.2rem;
+        color: #555;
+    }
+
+    .about-story, .about-platform {
+        margin-bottom: 40px;
+    }
+
+    .about-story h2,
+    .about-platform h2 {
+        font-size: 1.8rem;
+        color: #167e36;
+        margin-bottom: 10px;
+        border-left: 5px solid #a7edbb;
+        padding-left: 10px;
+    }
+
+    .about-story p,
+    .about-platform p {
+        text-align: justify;
+        color: #444;
+        font-size: 1.05rem;
+        background: #ffffff;
+        padding: 20px;
+        border-left: 4px solid #9fd4b6;
+
+        border-radius: 10px;
+    }
+
+    .about-quotes {
+        margin-top: 50px;
+        background: #e8f5e9;
+        padding: 30px;
+        border-radius: 15px;
+        border-left: 5px solid #66bb6a;
+    }
+
+    .about-quotes blockquote {
+        font-style: italic;
+        color: #388e3c;
+        margin: 0 0 20px 0;
+        padding-left: 20px;
+        border-left: 3px solid #a5d6a7;
+        font-size: 1.1rem;
+        position: relative;
+    }
+
+    .about-quotes blockquote::before {
+        content: "❝";
+        font-size: 2rem;
+        color: #66bb6a;
+        position: absolute;
+        left: -15px;
+        top: -5px;
+    }
+
+    @media (max-width: 768px) {
+        .about-section {
+            padding: 20px;
+        }
+
+        .about-header h1 {
+            font-size: 2rem;
+        }
+
+        .about-story h2, .about-platform h2 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+
+<section class="about-section">
+  <div class="about-header">
+    <h1>About Us</h1>
+    <p>Discover our mission and how we support mental wellness using AI.</p>
+  </div>
+
+  <div class="about-story">
+    <h2>Our Story</h2>
+    <p>We started this platform with a vision to help individuals better understand and manage their stress levels using the power of technology. Our team of developers, psychologists, and data scientists work together to make mental health resources more accessible and data-driven.</p>
+  </div>
+
+  <div class="about-mission">
+    <h2>Mission & Values</h2>
+    <p>Our mission is to empower everyone to take control of their mental wellness—without stigma and without barriers. We value empathy, evidence‑based design, personal dignity, and privacy. Every feature is built around user safety, accessibility, and trust.</p>
+  </div>
+
+  <div class="about-platform">
+    <h2>What We Offer</h2>
+    <p>Inspired by leading platforms like <em>Wysa</em> and <em>Woebot</em>, our platform offers:</p>
+    <ul>
+      <li>🌿 **24/7 AI-based emotional support**, offering empathic conversation and coping techniques whenever you need them. :contentReference[oaicite:1]{index=1}</li>
+      <li>📊 **Mood tracking & journaling**, letting you reflect on patterns and gain insight over time. :contentReference[oaicite:2]{index=2}</li>
+      <li>🧠 **Structured self‑help modules** with CBT, mindfulness, and gratitude exercises. :contentReference[oaicite:3]{index=3}</li>
+      <li>⚠️ **Risk-detection system** that flags high-risk language and provides emergency resources. :contentReference[oaicite:4]{index=4}</li>
+      <li>🔗 **Resource recommendations**, including articles, audio, or expert contacts tailored to your emotional state. :contentReference[oaicite:5]{index=5}</li>
+    </ul>
+  </div>
+
+  <div class="about-impact">
+    <h2>Our Impact</h2>
+    <p>Since launch, thousands of users have completed self-checks and engaged with our tools—followed by measurable reductions in reported stress and anxiety. Similar tools like Woebot have shown clinically meaningful improvements within 2 weeks. :contentReference[oaicite:6]{index=6}</p>
+  </div>
+
+  <div class="about-team">
+    <h2>Meet Our Team</h2>
+    <p>Our platform is backed by a multidisciplinary team of:</p>
+    <ul>
+      <li>Licensed psychologists and counselors</li>
+      <li>Data scientists and AI engineers</li>
+      <li>UX designers focused on empathy and accessibility</li>
+    </ul>
+    <p>We work alongside certified mental health professionals to ensure safety and clinical accuracy—as platforms like Verywell Mind emphasize editorial integrity and expert review. :contentReference[oaicite:7]{index=7}</p>
+  </div>
+
+  <div class="about-community">
+    <h2>User Stories & Testimonials</h2>
+    <p>Hearing from real users builds trust and connection:</p>
+    <blockquote>“The daily check-in and AI chat gave me clarity on what was stressing me.”</blockquote>
+    <blockquote>“This platform helped me see emotional patterns and reduce anxiety in a week.”</blockquote>
+    <p>We plan to feature anonymized narratives to highlight journeys of stress reduction and resilience—much like the recovery stories section on HeadsUpGuys. :contentReference[oaicite:8]{index=8}</p>
+  </div>
+
+  <div class="about-community-values">
+    <h2>Stigma Reduction & Access</h2>
+    <p>We believe mental wellness should be stigma-free. By offering anonymous support and community-focused content, we aim to make help accessible for all, regardless of location or background—mirroring the inclusive tone of organizations like Active Minds. :contentReference[oaicite:9]{index=9}</p>
+  </div>
+
+  <div class="about-quotes">
+    <blockquote>"You don’t have to control your thoughts. You just have to stop letting them control you." — Dan Millman</blockquote>
+    <blockquote>"The greatest weapon against stress is our ability to choose one thought over another." — William James</blockquote>
+    <blockquote>"It's not stress that kills us, it is our reaction to it." — Hans Selye</blockquote>
+  </div>
+</section>
+{% endblock %}

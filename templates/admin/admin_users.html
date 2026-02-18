@@ -1,0 +1,121 @@
+{% extends 'admin/admin_panel.html' %}
+{% block content %}
+<div class="section">
+  <h2>User Management</h2>
+  <p>Manage all registered users. You can filter, approve, edit, or delete user accounts easily.</p>
+
+  <div style="margin-bottom: 20px;">
+    <input type="text" id="userSearch" placeholder="🔍 Search by username or email..." 
+           style="padding: 10px; width: 100%; max-width: 400px; border-radius: 5px; border: none;">
+  </div>
+
+  <table class="styled-table" id="userTable">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{% if user.is_superuser %}Admin{% else %}User{% endif %}</td>
+        <td>
+          <!-- <a href="{% url 'edit_user' user.id %}" class="btn btn-edit">✏️ Edit</a>-->
+          <a href="{% url 'delete_user' user.id %}" class="btn btn-delete"
+             onclick="return confirm('Are you sure you want to delete user {{ user.username }}?');">🗑️ Delete</a>
+          {% if not user.is_active %}
+          <a href="{% url 'approve_user' user.id %}" class="btn btn-approve">✅ Approve</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" style="text-align:center;">No users found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- Pagination controls -->
+  <div style="margin-top: 24px; text-align: center;">
+    {% if users.has_previous %}
+      <a href="?page={{ users.previous_page_number }}" class="btn btn-edit">Previous</a>
+    {% endif %}
+    <span style="margin: 0 12px;">Page {{ users.number }} of {{ users.paginator.num_pages }}</span>
+    {% if users.has_next %}
+      <a href="?page={{ users.next_page_number }}" class="btn btn-edit">Next</a>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff10;
+    color: #f4f4f4;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .styled-table th, .styled-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+  }
+
+  .styled-table tr:hover {
+    background-color: #00d1b210;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .btn-edit {
+    background-color: #2196f3;
+    color: white;
+  }
+
+  .btn-delete {
+    background-color: #e53935;
+    color: white;
+  }
+
+  .btn-approve {
+    background-color: #43a047;
+    color: white;
+  }
+
+  input#userSearch {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    padding: 10px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+</style>
+
+<script>
+  document.getElementById("userSearch").addEventListener("keyup", function () {
+    const filter = this.value.toUpperCase();
+    const rows = document.querySelectorAll("#userTable tbody tr");
+
+    rows.forEach(row => {
+      const text = row.innerText.toUpperCase();
+      row.style.display = text.includes(filter) ? "" : "none";
+    });
+  });
+</script>
+{% endblock %}

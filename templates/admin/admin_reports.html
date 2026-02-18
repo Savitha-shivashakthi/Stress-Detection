@@ -1,0 +1,173 @@
+{% extends 'admin/admin_panel.html' %}
+{% block content %}
+<div class="report-container">
+  <h2 class="heading">📄 Generate Reports</h2>
+  <p class="subheading">Export assessment data for internal review, download in PDF or CSV format, or view analytics summary below.</p>
+
+  <div class="card">
+    <form method="get" action="{% url 'download_pdf' %}" class="filter-form">
+      <label for="from">📆 From:</label>
+      <input type="date" name="from" required>
+      <label for="to">📆 To:</label>
+      <input type="date" name="to" required>
+      <button class="btn btn-pdf" type="submit">🧾 Download Filtered PDF</button>
+    </form>
+  </div>
+
+  <div class="card report-actions">
+    <a href="{% url 'download_pdf' %}" class="btn btn-pdf">📥 Full PDF</a>
+    <a href="{% url 'download_csv' %}" class="btn btn-csv">📥 Full CSV</a>
+    <button class="btn btn-summary" onclick="toggleSummary()">📊 Monthly Summary</button>
+  </div>
+
+  <div id="monthlySummary" class="summary-card">
+    <h3>📈 Monthly Assessment Overview</h3>
+    <canvas id="summaryChart" width="600" height="300"></canvas>
+  </div>
+</div>
+
+<style>
+  .report-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background: linear-gradient(120deg, #e3f2fd, #fce4ec);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .heading {
+    font-size: 28px;
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 10px;
+  }
+
+  .subheading {
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  .filter-form label {
+    margin-right: 10px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  .filter-form input[type="date"] {
+    padding: 8px 12px;
+    margin: 0 10px 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+    display: inline-block;
+  }
+
+  .btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+
+  .btn-pdf {
+    background: linear-gradient(135deg, #c62828, #ef5350);
+    color: white;
+  }
+
+  .btn-csv {
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: white;
+  }
+
+  .btn-summary {
+    background: linear-gradient(135deg, #0277bd, #29b6f6);
+    color: white;
+  }
+
+  .report-actions {
+    text-align: center;
+  }
+
+  .summary-card {
+    display: none;
+    background: #fff8e1;
+    padding: 25px;
+    padding-top: 25px;
+    padding-right: 58px;
+    padding-bottom: 100px;
+    padding-left: 58px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 30px;
+  }
+
+  #summaryChart {
+    margin-top: 20px;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  function toggleSummary() {
+    const section = document.getElementById('monthlySummary');
+    if (section.style.display === "none" || section.style.display === "") {
+      section.style.display = "block";
+
+      if (!window.summaryChartLoaded) {
+        fetch('/api/monthly-summary/')  // Your Django API endpoint
+          .then(res => res.json())
+          .then(data => {
+            new Chart(document.getElementById("summaryChart"), {
+              type: 'pie',
+              data: {
+                labels: data.labels,
+                datasets: [{
+                  label: 'Total Assessments',
+                  data: data.counts,
+                  backgroundColor: '#4fc3f7'
+                }]
+              },
+              options: {
+                responsive: true,
+                plugins: {
+                  legend: { display: false },
+                  tooltip: { enabled: true }
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: {
+                      stepSize: 1
+                    }
+                  }
+                }
+              }
+            });
+            window.summaryChartLoaded = true;
+          });
+      }
+    } else {
+      section.style.display = "none";
+    }
+  }
+</script>
+{% endblock %}

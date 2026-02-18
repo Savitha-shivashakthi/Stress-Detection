@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<style>
+html {
+    overflow-x: hidden;
+}
+
+.auth-wrapper {
+    display: flex;
+    min-height: 90vh;
+    overflow: hidden;
+   
+    padding-left: 33px;
+}
+
+.auth-image {
+    flex: 3;
+    background: url("{% static 'images/auth-side4.jpg' %}") center/cover no-repeat;
+    transition: 0.5s;
+}
+
+.auth-form-section {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f9fc;
+    position: relative;
+    overflow: hidden;
+    width: 1135px;
+}
+.auth-form-section a {
+    color: #00796b;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.auth-form-section a:hover {
+    color: #004d40;
+    text-decoration: underline;
+}
+
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    animation: fadeSlide 0.6s ease;
+    min-height: 461px;
+}
+
+.form-container h2 {
+    margin-bottom: 1rem;
+    color: #00796b;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.error-text {
+    color: #d9534f;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 0.75rem;
+    background: #00bfa5;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 1rem;
+}
+
+.form-container button:hover {
+    background: #00796b;
+}
+
+.toggle-auth {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.toggle-auth a {
+    color: #00796b;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.toggle-auth a:hover {
+    text-decoration: underline;
+}
+
+input:invalid {
+    border: 1px solid rgb(11, 11, 11);
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Add these classes to your CSS */
+.success-text {
+  color: green;
+}
+.danger-text {
+  color: red;
+}
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-image"></div>
+
+    <div class="auth-form-section">
+
+        <!-- Login Form -->
+        <div class="form-container" id="login-form" {% if register_form.errors %}style="display:none;"{% endif %}>
+            <h2>Login</h2>
+
+            {% if messages %}
+            <div style="margin-bottom: 1rem;">
+                {% for message in messages %}
+                  <div class="error-text {% if message.tags == 'success' %}success-text{% else %}danger-text{% endif %}" style="font-weight: 500;">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'auth_combined' %}" autocomplete="off">
+                {% csrf_token %}
+                
+                {% if login_form.non_field_errors %}
+                    <div class="error-text">{{ login_form.non_field_errors.0 }}</div>
+                {% endif %}
+
+                <!-- Username -->
+                <div class="input-group">
+                    <label for="id_login_username">Username</label>
+                    <input type="text" name="username" id="id_login_username" placeholder="Username" required autocomplete="off" value="{{ login_form.username.value|default_if_none:'' }}">
+                    {% if login_form.username.errors %}
+                        <div class="error-text">{{ login_form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label for="id_login_password">Password</label>
+                    <input type="password" name="password" id="id_login_password" placeholder="Password" required autocomplete="new-password">
+                    {% if login_form.password.errors %}
+                        <div class="error-text">{{ login_form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                 <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+
+
+                <button type="submit" name="login">Login</button>
+            </form>
+
+
+            <div class="toggle-auth">
+                Don't have an account? <a onclick="showRegister()">Sign Up</a>
+            </div>
+        </div>
+  <!-- Register Form -->
+        <div class="form-container" id="register-form" {% if register_form.errors %}style="display:block;"{% else %}style="display:none;"{% endif %}>
+            <h2>Register Here</h2>
+
+            {% if messages %}
+                <div style="margin-bottom: 1rem;">
+                    {% for message in messages %}
+                    <div class="error-text {% if message.tags == 'success' %}success-text{% else %}danger-text{% endif %}" style="font-weight: 500;">
+                    {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'auth_combined' %}" autocomplete="off">
+                {% csrf_token %}
+
+                {% if register_form.non_field_errors %}
+                    <div class="error-text">{{ register_form.non_field_errors.0 }}</div>
+                {% endif %}
+
+                 <!-- Username -->
+                <div class="input-group">
+                    <label for="id_username">Username</label>
+                    <input type="text" name="username" id="id_username" placeholder="Username" required autocomplete="off">
+                    {% if register_form.username.errors %}
+                        <div class="error-text">{{ register_form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label for="id_email">Email</label>
+                    <input type="email" name="email" id="id_email" placeholder="Email" required autocomplete="off">
+                    {% if register_form.email.errors %}
+                        <div class="error-text">{{ register_form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label for="id_password1">Password</label>
+                    <input type="password" name="password1" id="id_password1" placeholder="Password" required autocomplete="new-password">
+                    {% if register_form.password1.errors %}
+                        <div class="error-text">{{ register_form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label for="id_password2">Confirm Password</label>
+                    <input type="password" name="password2" id="id_password2" placeholder="Confirm Password" required autocomplete="new-password">
+                    {% if register_form.password2.errors %}
+                        <div class="error-text">{{ register_form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" name="register">Register</button>
+            </form>
+
+            <div class="toggle-auth">
+                Already have an account? <a onclick="showLogin()">Login</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showRegister() {
+    document.getElementById("login-form").style.display = "none";
+    document.getElementById("register-form").style.display = "block";
+}
+function showLogin() {
+    document.getElementById("register-form").style.display = "none";
+    document.getElementById("login-form").style.display = "block";
+}
+
+// Registration form validation
+const regForm = document.querySelector('#register-form form');
+if (regForm) {
+  regForm.addEventListener('submit', function(e) {
+    let valid = true;
+    // Username validation
+    const username = regForm.username.value.trim();
+    if (username.length < 4) {
+      showError('id_username', 'Username must be at least 4 characters.');
+      valid = false;
+    }
+    // Email validation
+    const email = regForm.email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      showError('id_email', 'Enter a valid email address.');
+      valid = false;
+    }
+    // Password validation
+    const password1 = regForm.password1.value;
+    if (password1.length < 6) {
+      showError('id_password1', 'Password must be at least 6 characters.');
+      valid = false;
+    }
+    // Confirm password validation
+    const password2 = regForm.password2.value;
+    if (password1 !== password2) {
+      showError('id_password2', 'Passwords do not match.');
+      valid = false;
+    }
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+}
+function showError(inputId, message) {
+  const input = document.getElementById(inputId);
+  let errorDiv = input.parentElement.querySelector('.js-error');
+  if (!errorDiv) {
+    errorDiv = document.createElement('div');
+    errorDiv.className = 'error-text js-error';
+    input.parentElement.appendChild(errorDiv);
+  }
+  errorDiv.textContent = message;
+}
+</script>
+
+{% endblock %}

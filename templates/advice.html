@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stress Management Advice</title>
+  <link rel="stylesheet" href="{% static 'css/advice.css' %}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0fef2, #f0f9ff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background:  linear-gradient(90deg, #00d112 0%, #2b91ff 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .home-btn {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      background: white;
+      color: #28983e;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .home-btn:hover {
+      background: #f0f9ff;
+      color: #80cd9e;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: #257f36;
+      border-left: 5px solid #4d9a64;
+      padding-left: 12px;
+    }
+
+    /* Cards */
+    ul {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+    li {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    li a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    li img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border: 3px solid #d1fae5;   /* soft green outline */
+    border-radius: 8px;          /* rounded corners for smooth look */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* subtle shadow */
+    }
+    li:hover img {
+    border-color: #12540e; /* brighter green on hover */
+    }
+
+    
+    li span {
+      display: block;
+      padding: 12px;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1rem;
+      color: #1e293b;
+    }
+
+    /* More links */
+    .more-links {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .more-links button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      background: #178a38;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    .more-links button:hover {
+      background: #7bd48e;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #f1f5f9;
+      font-size: 0.9rem;
+      color: #555;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="home-btn">← Home</a>
+    <h1>🧠 Human Stress Detection System</h1>
+    <p>Your Mental Wellness Companion</p>
+  </header>
+
+  <div class="container">
+
+    <section class="video-links">
+      <h2>🎥 Recommended Videos</h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/watch?v=1vx8iUvfyCY" target="_blank">
+            <img src="{% static 'images/stress.jpg' %}" alt="Stress Management">
+            <span>Stress Management Techniques</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=LgCkedS0AtI" target="_blank">
+            <img src="{% static 'images/medetation.jfif' %}" alt="Understanding Stress">
+            <span>Understanding Stress and Its Effects</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=KBew9RP1oXc" target="_blank">
+            <img src="{% static 'images/relax.jfif' %}" alt="Meditation">
+            <span>Guided Meditation for Relief</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.calm.com/" target="_blank">
+            <img src="{% static 'images/calm.jfif' %}" alt="Calm App">
+            <span>Visit Calm App</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="games-links">
+      <h2>🎮 Relaxing Games</h2>
+      <ul>
+        <li>
+          <a href="https://www.miniclip.com/games/2048/en/" target="_blank">
+            <img src="{% static 'images/2048.jfif' %}" alt="2048 Game">
+            <span>Play 2048</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.coolmathgames.com/" target="_blank">
+            <img src="{% static 'images/coolmath.jfif' %}" alt="Cool Math Games">
+            <span>Cool Math Games</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.lumosity.com/" target="_blank">
+            <img src="{% static 'images/lumo.png' %}" alt="Lumosity">
+            <span>Train with Lumosity</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.braingle.com/" target="_blank">
+            <img src="{% static 'images/brain.jfif' %}" alt="Braingle">
+            <span>Boost with Braingle</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="more-links">
+      <button onclick="window.open('https://www.youtube.com/results?search_query=stress+management','_blank')">
+        🎬 Explore More Resources
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Stress Detection System • Designed for Peace of Mind</p>
+  </footer>
+</body>
+</html>

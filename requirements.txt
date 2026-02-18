@@ -1,0 +1,23 @@
+Django==5.0.6
+djangorestframework==3.15.1
+
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+imbalanced-learn==0.12.2
+joblib==1.4.2
+
+matplotlib==3.9.0
+
+reportlab==4.2.2   # for PDF report generation
+xhtml2pdf==0.2.15  # optional, if you export HTML → PDF
+
+# Optional but useful
+python-decouple==3.8  # for managing secrets/env variables
+
+✅ With this file in your project root (requirements.txt), users just run:
+
+pip install -r requirements.txt
+
+
+and everything needed will be installed.

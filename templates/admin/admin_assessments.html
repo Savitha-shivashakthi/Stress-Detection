@@ -1,0 +1,318 @@
+<!-- admin_assessment.html -->
+{% extends 'admin/admin_panel.html' %}
+{% block content %}
+
+<div class="section">
+  <h2 class="title">🧠 View Stress Assessments</h2>
+  <p class="subtitle">Monitor and review all submitted stress assessments sorted by date, stress level, or user.</p>
+
+<div class="controls">
+  <input 
+    type="text" 
+    id="assessmentSearch" 
+    placeholder="🔍 Search by username, date, or stress level..." 
+  />
+</div>
+<div class="table-container">
+  <table id="assessmentTable" class="styled-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Date</th>
+        <th>Stress Level</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in assessments %}
+      <tr>
+        <td>{{ a.user.username }}</td>
+        <td>{{ a.timestamp|date:"Y-m-d H:i" }}</td>
+        <td>
+          {% if a.score == "High" %}
+            <span class="badge high">High</span>
+          {% elif a.score == "Moderate" %}
+            <span class="badge moderate">Moderate</span>
+          {% else %}
+            <span class="badge low">Low</span>
+          {% endif %}
+        </td>
+        <td>
+          <details>
+            <summary>View</summary>
+            <div style="margin-top:5px;">
+              {% for key, val in a.inputs.items %}
+                <span>{{ key }}: {{ val }}</span><br>
+              {% endfor %}
+            </div>
+          </details>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+
+  <!-- Pagination controls -->
+  <div style="margin-top: 24px; text-align: center;">
+    {% if assessments.has_previous %}
+      <a href="?page={{ assessments.previous_page_number }}" class="btn btn-edit">Previous</a>
+    {% endif %}
+    <span style="margin: 0 12px;">Page {{ assessments.number }} of {{ assessments.paginator.num_pages }}</span>
+    {% if assessments.has_next %}
+      <a href="?page={{ assessments.next_page_number }}" class="btn btn-edit">Next</a>
+    {% endif %}
+  </div>
+
+<style>
+.section {
+  padding: 30px;
+  background: #121212;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.05);
+}
+
+.title {
+  text-align: center;
+  color: #29b6f6;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+#assessmentSearch, #sortAssessments {
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: #1c1c2b;
+  color: #eee;
+  min-width: 220px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+#assessmentSearch:focus, #sortAssessments:focus {
+  border-color: #29b6f6;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1e1e2f;
+  color: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 600px;
+}
+
+.styled-table th, .styled-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid #444;
+}
+
+.styled-table th {
+  background: #2c2c3d;
+}
+
+.styled-table tr:hover {
+  background-color: #00d1b210;
+}
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 13px;
+  display: inline-block;
+  text-align: center;
+}
+
+.badge.high {
+  background-color: #e53935;
+  color: #fff;
+}
+
+.badge.moderate {
+  background-color: #fdd835;
+  color: #000;
+}
+
+.badge.low {
+  background-color: #43a047;
+  color: #fff;
+}
+
+/* 🔹 Pagination */
+  .btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .btn-edit {
+    background-color: #2196f3;
+    color: white;
+  }
+  .btn-edit:hover {
+    background-color: #1976d2;
+  }
+
+
+
+/* 🔹 Responsive Styling */
+@media (max-width: 768px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #assessmentSearch, #sortAssessments {
+    width: 100%;
+  }
+
+  .styled-table th, .styled-table td {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 20px;
+  }
+  .subtitle {
+    font-size: 14px;
+  }
+  .badge {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+</style>
+
+<script>
+const searchInput = document.getElementById("assessmentSearch");
+const sortSelect = document.getElementById("sortAssessments");
+const tableRows = document.querySelectorAll("#assessmentTable tbody tr");
+const pagination = document.getElementById("pagination");
+
+let currentPage = 1;
+const rowsPerPage = 10;
+
+function displayRows() {
+  const start = (currentPage - 1) * rowsPerPage;
+  const end = start + rowsPerPage;
+
+  tableRows.forEach((row, index) => {
+    row.style.display = (index >= start && index < end) ? "" : "none";
+  });
+
+  renderPagination();
+}
+
+function renderPagination() {
+  pagination.innerHTML = "";
+  const totalPages = Math.ceil(tableRows.length / rowsPerPage);
+
+  const prevBtn = document.createElement("button");
+  prevBtn.innerText = "⟨ Prev";
+  prevBtn.disabled = currentPage === 1;
+  prevBtn.onclick = () => {
+    currentPage--;
+    displayRows();
+  };
+  pagination.appendChild(prevBtn);
+
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.innerText = i;
+    if (i === currentPage) btn.classList.add("active");
+    btn.onclick = () => {
+      currentPage = i;
+      displayRows();
+    };
+    pagination.appendChild(btn);
+  }
+
+  const nextBtn = document.createElement("button");
+  nextBtn.innerText = "Next ⟩";
+  nextBtn.disabled = currentPage === totalPages;
+  nextBtn.onclick = () => {
+    currentPage++;
+    displayRows();
+  };
+  pagination.appendChild(nextBtn);
+}
+
+// 🔍 Search
+searchInput.addEventListener("keyup", function () {
+  const query = this.value.toLowerCase();
+  tableRows.forEach(row => {
+    const username = row.children[0].innerText.toLowerCase();
+    const date = row.children[1].innerText.toLowerCase();
+    row.style.display = (username.includes(query) || date.includes(query)) ? "" : "none";
+  });
+});
+
+// 🔽 Sort
+sortSelect.addEventListener("change", function () {
+  const rows = Array.from(tableRows);
+  const type = this.value;
+
+  rows.sort((a, b) => {
+    const valA = a.children;
+    const valB = b.children;
+
+    if (type === "date") {
+      return new Date(valB[1].innerText) - new Date(valA[1].innerText);
+    }
+
+    if (type === "stress_high" || type === "stress_low") {
+      const levels = { High: 3, Moderate: 2, Low: 1 };
+      const aLevel = levels[valA[2].innerText.trim()];
+      const bLevel = levels[valB[2].innerText.trim()];
+      return type === "stress_high" ? bLevel - aLevel : aLevel - bLevel;
+    }
+
+    if (type === "username") {
+      return valA[0].innerText.localeCompare(valB[0].innerText);
+    }
+
+    return 0;
+  });
+
+  const tbody = document.querySelector("#assessmentTable tbody");
+  rows.forEach(row => tbody.appendChild(row));
+  currentPage = 1;
+  displayRows();
+});
+
+// ✅ Initialize
+displayRows();
+</script>
+
+{% endblock %}
